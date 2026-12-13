@@ -7,7 +7,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
 <style>
 body{margin:0}[hidden]{display:none!important}
-.pic img{display:block;max-width:100%;height:130px;object-fit:contain;margin:0 auto}.only{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--emerald);background:var(--mist);border-radius:99px;padding:1px 10px}.incart{display:inline-block;margin-top:6px;margin-left:6px;font-size:12px;font-weight:700;color:var(--white);background:var(--leaf);border-radius:99px;padding:1px 10px}.sold{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 10px}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.pic img{display:block;max-width:100%;height:130px;object-fit:contain;margin:0 auto}.only{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--emerald);background:var(--mist);border-radius:99px;padding:1px 10px}.incart{display:inline-block;margin-top:6px;margin-left:6px;font-size:12px;font-weight:700;color:var(--white);background:var(--leaf);border-radius:99px;padding:1px 10px}.hi{font-weight:700;color:var(--emerald);align-self:center}
+.authbox{max-width:440px;margin:40px auto 72px;background:var(--mist);border-radius:24px;padding:28px}
+.authbox h1{margin:0 0 4px;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.authbox .field{margin-bottom:14px}.authbox .hint{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.lnk{color:var(--leaf);font-weight:700;padding:0}.lnk:hover{text-decoration:underline}
+.swap{text-align:center;margin:18px 0 0}.alt{text-align:right;margin:-6px 0 10px;font-size:14px}
+.ok{color:var(--emerald);font-weight:700;min-height:1.4em;margin:0 0 6px}
+.showpw{display:flex;align-items:center;gap:8px;font-size:14px;margin:-4px 0 14px}.showpw input{width:18px;height:18px;accent-color:var(--emerald)}
+.sold{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 10px}.btn[disabled]{opacity:.45;cursor:not-allowed}
 /* Layout: one-row header with pill search, department chips, hero panel, favourites row, product grid, product dialog, bottom cart bar; checkout page with option cards and a sticky summary. Single light theme by design. */
 :root{--emerald:#0a3b2a;--night:#062619;--leaf:#2f7d5b;--mist:#f2f7f4;--white:#fff;--ink:#10281e;--muted:#5a6f64;--line:#dbe7e0;--err:#b3261e}
 body{background:var(--white);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif}
@@ -106,7 +114,7 @@ footer{border-top:1px solid var(--line)}
   <div class="wrap top">
     <a class="logo" href="#" id="home-link">Grocerie</a>
     <form class="search" id="search"><input id="q" type="search" placeholder="Search Grocerie" aria-label="Search Grocerie"><button>Search</button></form>
-    <div class="links"><button id="signin">Sign in</button><button class="n-cart" id="cart-link">Cart (<span id="cn">0</span>)</button></div>
+    <div class="links"><span class="hi" id="hi" hidden></span><button id="signin">Sign in</button><button id="signout" hidden>Sign out</button><button class="n-cart" id="cart-link">Cart (<span id="cn">0</span>)</button></div>
   </div>
   <nav aria-label="Departments"><div class="wrap" id="chips"></div></nav>
 </header>
@@ -139,6 +147,7 @@ footer{border-top:1px solid var(--line)}
   <div class="co" id="cobody">
     <form id="order" novalidate>
       <h2>Checkout</h2>
+      <p class="sub" id="gh">Checking out as a guest. <button type="button" class="lnk" data-auth="login">Sign in</button> or <button type="button" class="lnk" data-auth="signup">create an account</button> to save your details.</p>
       <div class="step" id="storestep"><h3>Shop from</h3>
         <div class="opts" id="storeopts" role="radiogroup"></div></div>
       <div class="step"><h3>Delivery or pickup</h3>
@@ -174,6 +183,35 @@ footer{border-top:1px solid var(--line)}
   <section class="done" id="done" hidden aria-live="polite"></section>
 </div>
 </div>
+
+<div id="v-auth" hidden><div class="wrap">
+  <section class="authbox" id="s-login" hidden aria-labelledby="h-login">
+    <h1 id="h-login">Welcome back</h1><p class="sub">Sign in to your Grocerie account.</p>
+    <p class="sub demo-note" hidden>Demo mode: accounts stay on this device and passwords are not checked.</p>
+    <form id="lf" novalidate>
+      <label class="field">Email<input id="le" type="email" inputmode="email" autocomplete="username"></label>
+      <label class="field">Password<input id="lp" type="password" autocomplete="current-password"></label>
+      <div class="alt"><button type="button" class="lnk" id="forgot">Forgot password?</button></div>
+      <p class="err" id="lerr" role="alert"></p><p class="ok" id="lok" role="status"></p>
+      <button class="btn full">Sign in</button>
+    </form>
+    <p class="swap">New to Grocerie? <button class="lnk" data-auth="signup">Create an account</button></p>
+  </section>
+  <section class="authbox" id="s-signup" hidden aria-labelledby="h-signup">
+    <h1 id="h-signup">Create your account</h1><p class="sub">Save your details and check out faster.</p>
+    <p class="sub demo-note" hidden>Demo mode: accounts stay on this device and passwords are not checked.</p>
+    <form id="sf" novalidate>
+      <label class="field">Full name<input id="sn" autocomplete="name" maxlength="80"></label>
+      <label class="field">Email<input id="se" type="email" inputmode="email" autocomplete="email"></label>
+      <label class="field">Mobile number<input id="sp" inputmode="numeric" autocomplete="tel" placeholder="096 123 4567"><span class="hint">Used for mobile money payments and delivery updates.</span></label>
+      <label class="field">Password<input id="spw" type="password" autocomplete="new-password"><span class="hint">At least 8 characters.</span></label>
+      <label class="field">Confirm password<input id="sc" type="password" autocomplete="new-password"></label>
+      <p class="err" id="serr" role="alert"></p>
+      <button class="btn full">Create account</button>
+    </form>
+    <p class="swap">Already have an account? <button class="lnk" data-auth="login">Sign in</button></p>
+  </section>
+</div></div>
 
 <div class="bar" id="bar" hidden><div class="wrap"><span id="bt"></span><button class="btn light" id="bn">Buy now</button></div></div>
 
@@ -257,8 +295,10 @@ function renderAll(){
   grid();fav();if(location.hash==="#checkout"&&$("done").hidden)lines();bar();
 }
 function view(){
-  const co=location.hash==="#checkout";
-  $("v-home").hidden=co;$("v-co").hidden=!co;
+  const h=location.hash,co=h==="#checkout",au=h==="#login"||h==="#signup";
+  if(au&&user){location.hash=from==="#checkout"?"checkout":"";return}
+  $("v-home").hidden=co||au;$("v-co").hidden=!co;$("v-auth").hidden=!au;
+  $("s-login").hidden=h!=="#login";$("s-signup").hidden=h!=="#signup";
   if(co&&$("done").hidden)lines();
   bar();scrollTo(0,0);
 }
@@ -276,7 +316,37 @@ async function setLike(id){
   if(!likeFn)return toast("Likes are not available right now.");
   try{await likeFn(id,on)}catch(e){toast("Could not save your like. Please try again.")}
 }
+let user=null,from="";
+const AUTH={};
+function setUser(u){
+  user=u;$("hi").hidden=$("signout").hidden=!u;$("signin").hidden=!!u;$("gh").hidden=!!u;
+  if(u){$("hi").textContent="Hi, "+(u.name||"there").split(" ")[0];if(u.name&&!$("nm").value)$("nm").value=u.name;if(u.phone&&!$("phone").value)$("phone").value=u.phone}
+  if(u&&(location.hash==="#login"||location.hash==="#signup"))location.hash=from==="#checkout"?"checkout":"";
+}
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function authErr(x){
+  const c=(x&&x.code)||"";
+  if(c==="auth/email-already-in-use"||c==="auth/credential-already-in-use")return"An account with this email already exists. Sign in instead.";
+  if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-login-credentials"].includes(c))return"That email or password is not correct.";
+  if(c==="auth/weak-password")return"Choose a stronger password with at least 8 characters.";
+  if(c==="auth/too-many-requests")return"Too many attempts. Please wait a moment and try again.";
+  if(c==="auth/network-request-failed")return"No connection. Check your internet and try again.";
+  return"Something went wrong. Please try again.";
+}
+function demoAuth(){
+  const acc=()=>{try{return JSON.parse(localStorage.getItem("gr-accounts"))||[]}catch(e){return[]}};
+  const put=a=>{try{localStorage.setItem("gr-accounts",JSON.stringify(a))}catch(e){}};
+  const sess=v=>{try{v?localStorage.setItem("gr-session",v):localStorage.removeItem("gr-session")}catch(e){}};
+  document.querySelectorAll(".demo-note").forEach(x=>x.hidden=false);
+  AUTH.signup=async(name,email,phone)=>{const a=acc(),m=email.toLowerCase();if(a.some(x=>x.email===m))throw{code:"auth/email-already-in-use"};const u={name,email:m,phone};a.push(u);put(a);sess(m);setUser(u)};
+  AUTH.login=async email=>{const u=acc().find(x=>x.email===email.toLowerCase());if(!u)throw{code:"auth/invalid-credential"};sess(u.email);setUser(u)};
+  AUTH.logout=async()=>{sess(null);setUser(null)};
+  AUTH.reset=async()=>{};
+  let m=null;try{m=localStorage.getItem("gr-session")}catch(e){}
+  const u=m&&acc().find(x=>x.email===m);if(u)setUser(u);
+}
 async function init(){
+  if(!live)demoAuth();
   if(!live){P=SAMPLE.map(p=>({...p,likes:demoLikes[p.id]||0}));loaded=true;renderAll();return}
   try{
     const base="https://www.gstatic.com/firebasejs/10.12.2/";
@@ -286,15 +356,31 @@ async function init(){
       P=s.docs.map(d=>({...d.data(),id:d.id})).filter(p=>p.active!==false&&typeof p.price==="number").sort((a,b)=>String(a.name).localeCompare(String(b.name)));
       loaded=true;renderAll();
     },()=>{loaded=true;$("grid").innerHTML='<p class="none">The shop could not load. Please refresh and try again.</p>'});
-    try{
-      const cred=await H.signInAnonymously(au),uid=cred.user.uid;
-      F.onSnapshot(F.query(F.collection(db,"userLikes"),F.where("uid","==",uid)),s=>{mine=new Set(s.docs.map(d=>d.data().pid));paint()});
+    let unL=null;
+    const profile=async u=>{let phone="";try{const d=await F.getDoc(F.doc(db,"customers",u.uid));if(d.exists())phone=d.data().phone||""}catch(e){}return{name:u.displayName||(u.email||"").split("@")[0],email:u.email,phone}};
+    H.onAuthStateChanged(au,async u=>{
+      if(unL){unL();unL=null}
+      if(!u){likeFn=null;mine=new Set();paint();H.signInAnonymously(au).catch(()=>{});return}
+      const uid=u.uid;
+      unL=F.onSnapshot(F.query(F.collection(db,"userLikes"),F.where("uid","==",uid)),s=>{mine=new Set(s.docs.map(d=>d.data().pid));paint()},()=>{});
       likeFn=async(pid,on)=>{
         const ref=F.doc(db,"userLikes",uid+"_"+pid),pr=F.doc(db,"products",pid),b=F.writeBatch(db);
         if(on){b.set(ref,{uid,pid});b.update(pr,{likes:F.increment(1)})}else{b.delete(ref);b.update(pr,{likes:F.increment(-1)})}
         await b.commit();
       };
-    }catch(e){}
+      setUser(u.isAnonymous?null:await profile(u));
+    });
+    AUTH.signup=async(name,email,phone,pw)=>{
+      const cur=au.currentUser;let cred;
+      if(cur&&cur.isAnonymous)cred=await H.linkWithCredential(cur,H.EmailAuthProvider.credential(email,pw));
+      else cred=await H.createUserWithEmailAndPassword(au,email,pw);
+      await H.updateProfile(cred.user,{displayName:name});
+      try{await cred.user.getIdToken(true);await F.setDoc(F.doc(db,"customers",cred.user.uid),{name,phone,email})}catch(e){}
+      setUser({name,email,phone});
+    };
+    AUTH.login=(email,pw)=>H.signInWithEmailAndPassword(au,email,pw);
+    AUTH.logout=()=>H.signOut(au);
+    AUTH.reset=email=>H.sendPasswordResetEmail(au,email);
   }catch(e){loaded=true;renderAll();toast("Could not connect to the shop.")}
 }
 
@@ -307,13 +393,18 @@ document.addEventListener("click",e=>{
   if(b.dataset.f!==undefined){filt=b.dataset.f===""?null:b.dataset.f;q="";$("q").value="";if(location.hash==="#checkout")location.hash="";grid();$("shop").scrollIntoView({behavior:"smooth"});return}
   if(b.dataset.q!==undefined){const id=b.dataset.q;cart[id]=(cart[id]||0)+ +b.dataset.d;if(cart[id]<=0)delete cart[id];saveCart();lines();bar();return}
   if(b.dataset.rm!==undefined){delete cart[b.dataset.rm];saveCart();lines();bar();toast("Item removed");return}
+  if(b.dataset.auth){from=location.hash;location.hash=b.dataset.auth;return}
   if(b.dataset.soon)return toast(b.dataset.soon+": coming soon");
   if(b.dataset.go==="home"){location.hash="";return}
   switch(b.id){
     case"start":$("shop").scrollIntoView({behavior:"smooth"});break;
     case"bn":case"cart-link":location.hash="checkout";break;
     case"back":location.hash="";break;
-    case"signin":toast("Sign in: coming soon");break;
+    case"signin":from=location.hash;location.hash="login";break;
+    case"signout":AUTH.logout().then(()=>toast("You are signed out.")).catch(()=>toast("Could not sign out. Please try again."));break;
+    case"forgot":{const em=$("le").value.trim();$("lerr").textContent=$("lok").textContent="";
+      if(!okEmail(em)){$("lerr").textContent="Enter your email above, then press Forgot password.";$("le").focus();break}
+      AUTH.reset(em).then(()=>{$("lok").textContent="If an account exists for that email, a reset link is on its way."}).catch(x=>{$("lerr").textContent=authErr(x)});break}
   }
 });
 $("search").addEventListener("submit",e=>{e.preventDefault();q=$("q").value.trim().toLowerCase();filt=null;if(location.hash==="#checkout")location.hash="";grid();$("shop").scrollIntoView({behavior:"smooth"})});
@@ -344,6 +435,28 @@ $("order").addEventListener("submit",e=>{
   const set=(id,v)=>$(id).textContent=v;
   set("o1",ref);set("o2",store);set("o3",`${net} mobile money, ${ph}`);set("o4",mode()==="pickup"?`Pickup at ${store} for ${$("nm").value.trim()}. ${$("slot").value}`:`${$("nm").value.trim()}, ${$("ad").value.trim()}, ${$("area").value}. ${$("slot").value}`);set("o5",K(tot));
   cart={};saveCart();$("cobody").hidden=true;$("empty").hidden=true;$("done").hidden=false;bar();scrollTo(0,0);
+});
+$("lf").addEventListener("submit",async e=>{
+  e.preventDefault();const er=$("lerr");er.textContent=$("lok").textContent="";
+  const email=$("le").value.trim(),pw=$("lp").value;
+  if(!okEmail(email)){er.textContent="Enter a valid email address.";return $("le").focus()}
+  if(!pw){er.textContent="Enter your password.";return $("lp").focus()}
+  const bt=e.submitter;if(bt)bt.disabled=true;
+  try{await AUTH.login(email,pw);$("lf").reset()}catch(x){er.textContent=authErr(x)}
+  if(bt)bt.disabled=false;
+});
+$("sf").addEventListener("submit",async e=>{
+  e.preventDefault();const er=$("serr");er.textContent="";
+  const name=$("sn").value.trim(),email=$("se").value.trim(),phone=$("sp").value.replace(/[\s-]/g,""),pw=$("spw").value;
+  const bad=(m,id)=>{er.textContent=m;$(id).focus()};
+  if(!name)return bad("Enter your full name.","sn");
+  if(!okEmail(email))return bad("Enter a valid email address.","se");
+  if(!/^0[79]\d{8}$/.test(phone))return bad("Enter a 10-digit mobile number such as 096 123 4567.","sp");
+  if(pw.length<8)return bad("Your password needs at least 8 characters.","spw");
+  if(pw!==$("sc").value)return bad("The two passwords do not match.","sc");
+  const bt=e.submitter;if(bt)bt.disabled=true;
+  try{await AUTH.signup(name,email,phone,pw);$("sf").reset();toast("Welcome to Grocerie, "+name.split(" ")[0]+"!")}catch(x){er.textContent=authErr(x)}
+  if(bt)bt.disabled=false;
 });
 view();init();
 </script>

@@ -1,31 +1,21 @@
-# Grocerie admin panel (separate website)
+# Grocerie store (customer website)
 
-A standalone website for the owner only. It has its own files, its own hosting address and its own sign-in. It shares only the Firebase database with the Grocerie store.
+A standalone website. It contains nothing from the admin panel.
 
-Without Firebase settings it runs in demo mode with sample products saved in the browser.
+Without Firebase settings it runs in demo mode with sample products.
 
-## Set up Firebase (once, about 15 minutes)
-1. In the Firebase console, create a project.
-2. **Build > Firestore Database**: create a database (production mode).
-3. **Build > Authentication > Sign-in method**: enable **Anonymous** (shoppers' likes) and **Email/Password** (you, and also your customers: the store now has Sign up and Sign in pages that use it).
-4. **Authentication > Users > Add user**: create your admin account first, so nobody else can register that email.
-5. Open `firestore.rules`, replace `YOUR_ADMIN_EMAIL@example.com` with that email, and paste the file into **Firestore > Rules**, then publish.
-6. **Project settings > Your apps > Web app**: register an app and copy its settings into `firebase-config.js` (here and in the store package).
-
-## Host the admin site
-Create a separate Hosting site (for example `grocerie-admin`) and run in this folder:
+## Go live
+1. Set up the Firebase project first by following the README in the **grocerie-admin** package (database, sign-in, security rules).
+2. Paste the same Firebase web app settings into `firebase-config.js`.
+3. Create a Hosting site for the store in the Firebase console, then in this folder run:
 
 ```
 npm install -g firebase-tools
 firebase login
 firebase use --add
-firebase deploy
+firebase deploy --only hosting
 ```
 
-Open the site, sign in, press **Load sample products** or add your own. Keep the address private.
+Customers can sign up and sign in from the store (Email/Password must be enabled in Firebase Authentication). In demo mode, accounts stay on the device and passwords are not checked.
 
-## Customer accounts
-Customers create accounts on the store. Their name, phone and email are saved in the `customers` collection, readable only by that customer. Anyone who signs in to the admin address with a customer account can open the page but cannot change anything: only the email listed in `firestore.rules` is allowed to edit products.
-
-## What it does
-Add, edit and delete products; mark sold out or hidden; see likes per product, the total and the most liked.
+Products you add in the admin site appear here straight away, and customers' likes are counted for the admin panel.

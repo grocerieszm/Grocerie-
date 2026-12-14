@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="format-detection" content="telephone=no">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grocerie</title>
@@ -43,14 +44,24 @@ a.logo{text-decoration:none}
 .links{display:flex;gap:20px;margin-left:auto;font-weight:500;font-size:15px}
 .links button{padding:6px 0}.links button:hover{color:var(--leaf)}
 .n-cart{font-weight:700}
-.top{row-gap:10px}.menu{display:flex;gap:6px;flex:1 1 auto;justify-content:center;flex-wrap:wrap}
+.top{row-gap:10px;flex-wrap:nowrap;gap:16px 24px}.top .search{flex:1 1 auto}
+.barrow{border-block:1px solid var(--line);background:var(--white)}
+.line1{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:6px}.line1::-webkit-scrollbar{display:none}
+.line1 .menu{flex:0 0 auto;flex-wrap:nowrap;justify-content:flex-start}.line1 .acct{flex:0 0 auto;margin-left:auto;white-space:nowrap}.line1 .menu a{white-space:nowrap}
+.acct .hi{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbox{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.cc{background:var(--mist);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.cc small{color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.cc .num{font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.01em;color:var(--emerald);text-decoration:none;font-variant-numeric:tabular-nums}
+.cc p{margin:0 0 8px;color:var(--muted)}.cc .soc{margin-top:auto}.cc .btn{align-self:flex-start;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+@media(max-width:700px){.cbox{grid-template-columns:1fr}.top{gap:12px}.logo{font-size:22px}.acct .hi{max-width:90px}.acct,.menu{font-size:14px}.menu a{padding:6px 10px}.acct button{padding:7px 10px}}.menu{display:flex;gap:6px;flex:1 1 auto;justify-content:center;flex-wrap:wrap}
 .menu a{padding:6px 14px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}.menu a:hover{background:var(--mist);color:var(--emerald)}
 .acct{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:15px}.acct .hi{margin-right:2px}
 .acct button{padding:8px 16px;border-radius:99px;font-weight:700}
 .acct .su{background:var(--emerald);color:var(--white)}.acct .su:hover{background:var(--leaf)}
 .acct .li{border:2px solid var(--emerald);color:var(--emerald)}.acct .li:hover{background:var(--mist)}
 .acct .n-cart{background:var(--mist)}
-.search.row2{flex:1 1 100%;order:5}
+
 .sec{margin-block:56px;scroll-margin-top:16px}.sec h2{margin:0 0 6px;font-size:30px;font-weight:800;letter-spacing:-.02em}
 .about{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 .about div{background:var(--mist);border-radius:20px;padding:20px}.about b{display:block;font-size:17px;margin-bottom:4px}
@@ -59,7 +70,7 @@ a.logo{text-decoration:none}
 .soc svg{width:18px;height:18px;fill:currentColor}
 .foot .soc{margin:0}.foot .soc a{padding:8px 14px;font-size:14px}
 .courier{margin-top:10px}.help{color:var(--muted);font-size:14px;margin:10px 0 0}
-@media(max-width:700px){.menu{order:4;flex:1 1 100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.menu a{white-space:nowrap}.about{grid-template-columns:1fr}.acct{gap:6px}.acct button{padding:7px 12px}.top{gap:10px}}
+@media(max-width:700px){.menu{order:0}.menu a{white-space:nowrap}.about{grid-template-columns:1fr}.acct{gap:6px}.acct button{padding:7px 12px}.top{gap:10px}}
 nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:4px 16px}
 nav button{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:5px 16px;font-size:14px}
 nav button:hover,nav button[aria-pressed=true]{background:var(--emerald);color:var(--white)}
@@ -140,10 +151,12 @@ footer{border-top:1px solid var(--line)}
 <header>
   <div class="wrap top">
     <a class="logo" href="#" id="home-link">Grocerie</a>
+    <form class="search" id="search"><input id="q" type="search" placeholder="Search Grocerie" aria-label="Search Grocerie"><button>Search</button></form>
+  </div>
+  <div class="barrow"><div class="wrap line1">
     <div class="menu" aria-label="Main menu"><a href="#" data-sec="top">Home</a><a href="#deals" data-sec="fav">Deals</a><a href="#about" data-sec="about">About</a><a href="#contact" data-sec="contact">Contact</a></div>
     <div class="acct"><span class="hi" id="hi" hidden></span><button class="su" id="signup" data-auth="signup">Sign up</button><button class="li" id="signin">Log in</button><button id="signout" hidden>Sign out</button><button class="n-cart" id="cart-link">Cart (<span id="cn">0</span>)</button></div>
-    <form class="search row2" id="search"><input id="q" type="search" placeholder="Search Grocerie" aria-label="Search Grocerie"><button>Search</button></form>
-  </div>
+  </div></div>
   <nav aria-label="Departments"><div class="wrap" id="chips"></div></nav>
 </header>
 
@@ -170,8 +183,11 @@ footer{border-top:1px solid var(--line)}
     <div class="about"><div><b>Shop your favourite stores</b>One cart, the stores you already trust.</div><div><b>Pay with mobile money</b>MTN, Airtel or Zamtel.</div><div><b>Delivery your way</b>Book Yango Bike, Yango Car or inDrive, or collect in store.</div></div>
   </section>
   <section class="sec" id="contact" aria-labelledby="ch"><h2 id="ch">Contact us</h2>
-    <p class="sub">Questions about an order? Message us on WhatsApp on 0958 167 213 or follow us.</p>
-    <div class="soc"><a href="https://wa.me/260958167213" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2z"/></svg>Chat on WhatsApp</a><a href="https://www.instagram.com/groceries._.zm?cnvx=MXc1ZWFseWdzdWEzNg%3D%3D&utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5zm0 2A2.5 2.5 0 1012 14.5 2.5 2.5 0 0012 9.5zM17.3 6a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2z"/></svg>Instagram</a><a href="https://www.facebook.com/share/18wZcvbs23/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.7c0-.9.4-1.7 1.8-1.7h1.5V4.2S15.4 4 14.2 4C11.7 4 10 5.5 10 8.3v2.5H7.3V14H10v8h3.5z"/></svg>Facebook</a><a href="https://www.tiktok.com/@groceries_zm?_r=1&_t=ZS-9CD3rFjyLas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.1 6.1 0 106.3 6.1V8.6a7.7 7.7 0 004.3 1.3V6.7a4.4 4.4 0 01-4.1-4.2V2z"/></svg>TikTok</a><a id="wagroup" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>WhatsApp group</a></div>
+    <p class="sub">Questions about an order? Reach us any time on WhatsApp.</p>
+    <div class="cbox">
+      <div class="cc"><small>Call or WhatsApp</small><a class="num" href="tel:+260958167213">+260 958 167 213</a><p>Send us your order number and we will help.</p><a class="btn" href="https://wa.me/260958167213" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+      <div class="cc"><small>Follow Grocerie</small><p>Fresh updates, offers and new groceries on our pages.</p><div class="soc"><a href="https://www.instagram.com/groceries._.zm?cnvx=MXc1ZWFseWdzdWEzNg%3D%3D&utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5zm0 2A2.5 2.5 0 1012 14.5 2.5 2.5 0 0012 9.5zM17.3 6a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2z"/></svg>Instagram</a><a href="https://www.facebook.com/share/18wZcvbs23/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.7c0-.9.4-1.7 1.8-1.7h1.5V4.2S15.4 4 14.2 4C11.7 4 10 5.5 10 8.3v2.5H7.3V14H10v8h3.5z"/></svg>Facebook</a><a href="https://www.tiktok.com/@groceries_zm?_r=1&_t=ZS-9CD3rFjyLas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.1 6.1 0 106.3 6.1V8.6a7.7 7.7 0 004.3 1.3V6.7a4.4 4.4 0 01-4.1-4.2V2z"/></svg>TikTok</a><a id="wagroup" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>WhatsApp group</a></div></div>
+    </div>
   </section>
 </main>
 </div>
